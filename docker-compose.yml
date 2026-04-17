@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - FIGMA_MCP_URL=${FIGMA_MCP_URL:-http://host.docker.internal:3845/mcp}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
